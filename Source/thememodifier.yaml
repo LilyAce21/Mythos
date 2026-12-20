@@ -12,6 +12,7 @@ Constants:
     - "General"
     - UseFloatingSidebar: 'Floating Sidebar'
     - UseFloatingFilterPanel: 'Floating Filter Panel'
+    - SidebarBottomMode: 'Sidebar at Bottom Center, Auto-Hide on Hover (Requires Restart)'
     - HideGestureKeys: 'Hide Keyboard Shortcuts in Menus'
     - PlayButtonIcon: 'Play Buttons Use an Icon'
     - InstallButtonIcon: 'Install Buttons Use an Icon'

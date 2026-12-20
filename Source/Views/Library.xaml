@@ -22,9 +22,19 @@
 			<FadeImage x:Name="PART_ImageBackground" 
            			Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
            			HorizontalAlignment="Center" VerticalAlignment="Top" 
-           			Margin="-85,0,0,0"
+           			Tag="{DynamicResource SidebarBottomMode}"
            			RenderTransformOrigin="0.5,0.5">
-    			<FadeImage.RenderTransform>
+    			<FadeImage.Style>
+                                <Style TargetType="FadeImage">
+                                    <Setter Property="Margin" Value="-85,0,0,0"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Margin" Value="-16,0,0,0"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </FadeImage.Style>
+                            <FadeImage.RenderTransform>
         			<ScaleTransform ScaleX="1.03" ScaleY="1.03" />
     			</FadeImage.RenderTransform>
 
@@ -37,9 +47,19 @@
 			</FadeImage.ImageOpacityMask>
                         </FadeImage>
 
-                        <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Margin="-85,0,0,0" Opacity="1"
+                        <Rectangle Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Tag="{DynamicResource SidebarBottomMode}" Opacity="1"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                 IsHitTestVisible="False">
+                            <Rectangle.Style>
+                                <Style TargetType="Rectangle">
+                                    <Setter Property="Margin" Value="-85,0,0,0"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Margin" Value="-16,0,0,0"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Rectangle.Style>
                             <Rectangle.Fill>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#CC000000" Offset="0.0" />

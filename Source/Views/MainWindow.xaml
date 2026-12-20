@@ -55,11 +55,14 @@
                                 </Storyboard>
                            </Grid.Resources>
                             <Grid>
-                                <Border>
+                                <Border Tag="{DynamicResource SidebarBottomMode}">
                                     <Border.Style>
                                         <Style TargetType="Border">
                                             <Setter Property="Margin" Value="85,0,0,0" />
                                             <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                    <Setter Property="Margin" Value="16,0,0,0" />
+                                                </DataTrigger>
                                                 <DataTrigger Binding="{Settings ShowSidebar}" Value="False">
                                                     <Setter Property="Margin" Value="0,0,0,0" />
                                                 </DataTrigger>
@@ -72,11 +75,24 @@
 
                                     <ContentControl Name="PART_ContentView" />
                                 </Border>
-                                <DockPanel>
-                                    <Sidebar x:Name="PART_Sidebar" Panel.ZIndex="999"
-                                         DockPanel.Dock="Left" />
-
-                                </DockPanel>
+                                <Grid x:Name="SidebarHost">
+                                    <!-- Thin invisible strip at the bottom edge; hovering it reveals the bottom sidebar -->
+                                    <Border x:Name="SidebarHoverZone" Height="8" VerticalAlignment="Bottom"
+                                            Background="Transparent" Panel.ZIndex="998"
+                                            Tag="{DynamicResource SidebarBottomMode}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <Sidebar x:Name="PART_Sidebar" Panel.ZIndex="999" />
+                                </Grid>
                             </Grid>
                             
                             <NotificationPanel x:Name="PART_Notifications"

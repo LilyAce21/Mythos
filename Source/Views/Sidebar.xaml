@@ -4,7 +4,85 @@
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
                     mc:Ignorable="d">
     
+    <ControlTemplate x:Key="SidebarBottomTemplate" TargetType="{x:Type Sidebar}">
+        <Grid x:Name="FloatingWrapper" Margin="8">
+            <Border Background="{DynamicResource GlassControlBrushLight}"
+                    CornerRadius="{DynamicResource SidebarCornerRadius}"/>
+            <Border x:Name="BorderContentHolder">
+                <DockPanel x:Name="DockContentHolder" Margin="8,5,8,5">
+                    <Border x:Name="PART_ElemMainMenu" Background="Transparent"
+                            Width="45" Height="45" Margin="6,0,0,0"
+                            DockPanel.Dock="Right" Padding="13" Cursor="Hand"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform>
+                                <RotateTransform x:Name="IconRotation" Angle="0"/>
+                            </Grid.RenderTransform>
+                            <Image x:Name="IconDefault"
+                                   Source="{ThemeFile 'Images/settings.png'}"
+                                   RenderOptions.BitmapScalingMode="Fant"/>
+                            <Image x:Name="IconHover"
+                                   Source="{ThemeFile 'Images/settings_hover.png'}"
+                                   RenderOptions.BitmapScalingMode="Fant"
+                                   Opacity="0"/>
+                        </Grid>
+                    </Border>
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  DockPanel.Dock="Left" CanContentScroll="True"
+                                  x:Name="ScrollSidebarItems">
+                        <StackPanel x:Name="PART_PanelSideBarItems" Orientation="Horizontal"
+                                    VerticalAlignment="Center" SnapsToDevicePixels="True">
+                            <StackPanel.Resources>
+                                <Style TargetType="{x:Type SidebarItem}" BasedOn="{StaticResource {x:Type SidebarItem}}">
+                                    <Setter Property="Margin" Value="3,0,3,0"/>
+                                </Style>
+                            </StackPanel.Resources>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Border x:Name="FloatingBorderOverlay" IsHitTestVisible="False"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource SidebarCornerRadius}"
+                    BorderBrush="{DynamicResource ContentBrushOverlay}"/>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True" SourceName="PART_ElemMainMenu">
+                <Trigger.EnterActions>
+                    <BeginStoryboard x:Name="GlowAnimation">
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="IconHover" Storyboard.TargetProperty="Opacity"
+                                             To="1" Duration="0:0:0.2">
+                                <DoubleAnimation.EasingFunction>
+                                    <CircleEase/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="IconRotation" Storyboard.TargetProperty="Angle"
+                                             From="0" To="360" Duration="0:0:1">
+                                <DoubleAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <StopStoryboard BeginStoryboardName="GlowAnimation"/>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="IconHover" Storyboard.TargetProperty="Opacity"
+                                             To="0" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetName="IconRotation" Storyboard.TargetProperty="Angle"
+                                             To="0" Duration="0:0:0"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style TargetType="{x:Type Sidebar}">
+        <Setter Property="Tag" Value="{DynamicResource SidebarBottomMode}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Sidebar}">
@@ -163,5 +241,45 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!-- Bottom-center mode: horizontal template, centered at the bottom edge -->
+            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                <Setter Property="Template" Value="{StaticResource SidebarBottomTemplate}"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Bottom"/>
+            </DataTrigger>
+            <!-- Hidden unless the mouse is over the hover strip or the sidebar itself (SidebarHost grid) -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Grid}}" Value="False"/>
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Margin" Value="0,0,0,-130"/>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ThicknessAnimation Storyboard.TargetProperty="Margin"
+                                                From="0,0,0,0" To="0,0,0,-130" Duration="0:0:0.25">
+                                <ThicknessAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseIn"/>
+                                </ThicknessAnimation.EasingFunction>
+                            </ThicknessAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+                <MultiDataTrigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ThicknessAnimation Storyboard.TargetProperty="Margin"
+                                                From="0,0,0,-130" To="0,0,0,0" Duration="0:0:0.25">
+                                <ThicknessAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut"/>
+                                </ThicknessAnimation.EasingFunction>
+                            </ThicknessAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
     </Style>
 </ResourceDictionary>

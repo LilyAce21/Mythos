@@ -21,6 +21,7 @@
     <sys:Boolean x:Key="InstallButtonIcon">False</sys:Boolean>
     <sys:Boolean x:Key="UseFloatingSidebar">True</sys:Boolean>
     <sys:Boolean x:Key="UseFloatingFilterPanel">True</sys:Boolean>
+    <sys:Boolean x:Key="SidebarBottomMode">False</sys:Boolean>
     <sys:Boolean x:Key="UseNavigationButtons">False</sys:Boolean>
     <sys:Boolean x:Key="UseButtonBorders">True</sys:Boolean>
     <sys:Boolean x:Key="UseMythosLogo">False</sys:Boolean>
