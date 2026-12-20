@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     mc:Ignorable="d">
@@ -2043,9 +2044,23 @@
                                                             Foreground="{DynamicResource TextBrush}"
                                                             VerticalAlignment="Center" />
 
-                                                    <Grid Grid.Column="1" Margin="0,0,0,-22" VerticalAlignment="Bottom">
-                                                    <Button
-                                                            Name="PART_CustomScButton"
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,-22" VerticalAlignment="Bottom">
+                                                    <Grid Tag="{DynamicResource PAShowButton}" Margin="0,0,8,0">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <ContentControl x:Name="PlayniteAchievements_AchievementButton"/>
+                                                    </Grid>
+                                                    <ToggleButton
+                                                            x:Name="PAExpandToggle"
+                                                            CommandParameter="{Binding Game.Id, NotifyOnTargetUpdated=True}"
                                                             Padding="9,8,14,8"
                                                             
                                                             
@@ -2054,11 +2069,11 @@
                                                             Background="{DynamicResource ControlIdleBackgroundBrush}"
                                                             BorderBrush="{DynamicResource ControlIdleBorderBrush}"
                                                             Tag="{DynamicResource UseButtonBorders}">
-                                                        <Button.Style>
-                                                            <Style TargetType="Button">
+                                                        <ToggleButton.Style>
+                                                            <Style TargetType="ToggleButton">
                                                                 <Setter Property="Template">
                                                                     <Setter.Value>
-                                                                        <ControlTemplate TargetType="Button">
+                                                                        <ControlTemplate TargetType="ToggleButton">
                                                                             <Grid>
                                                                                 <Border x:Name="HoverBg"
                                                                                         Background="{TemplateBinding Background}"
@@ -2091,7 +2106,26 @@
                                                                     </Setter.Value>
                                                                 </Setter>
                                                             </Style>
-                                                        </Button.Style>
+                                                        </ToggleButton.Style>
+                                                        <ToggleButton.Triggers>
+                                                            <!-- New game selected: collapse back to the compact list only. The reset holds IsChecked False until the next click. -->
+                                                            <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                                                <BeginStoryboard x:Name="PAResetExpand">
+                                                                    <Storyboard>
+                                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="IsChecked" Duration="0:0:0.01">
+                                                                            <DiscreteObjectKeyFrame KeyTime="0:0:0">
+                                                                                <DiscreteObjectKeyFrame.Value>
+                                                                                    <system:Boolean>False</system:Boolean>
+                                                                                </DiscreteObjectKeyFrame.Value>
+                                                                            </DiscreteObjectKeyFrame>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                            <EventTrigger RoutedEvent="ToggleButton.Click">
+                                                                <StopStoryboard BeginStoryboardName="PAResetExpand"/>
+                                                            </EventTrigger>
+                                                        </ToggleButton.Triggers>
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                             <Path Data="{StaticResource OpenIconGeometry}"
                                                                 Fill="{DynamicResource TextBrush}"
@@ -2105,17 +2139,24 @@
                                                                 </Path.RenderTransform>
                                                                 <Path.RenderTransformOrigin>0.5,0.5</Path.RenderTransformOrigin>
                                                             </Path>
-                                                            <TextBlock Text="{DynamicResource LOCMythos_ShowAll}"
-                                                                    FontSize="{DynamicResource FontSize}"
+                                                            <TextBlock FontSize="{DynamicResource FontSize}"
                                                                     FontWeight="Medium"
                                                                     VerticalAlignment="Center"
-                                                                    Foreground="{DynamicResource TextBrush}"/>
+                                                                    Foreground="{DynamicResource TextBrush}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Text" Value="{DynamicResource LOCMythos_ShowAll}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True">
+                                                                            <Setter Property="Text" Value="{DynamicResource LOCMythos_HideAll}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
                                                         </StackPanel>
-                                                    </Button>
-                                                    <!-- PlayniteAchievements has no PART_CustomScButton support: its own (invisible) button opens the achievements window -->
-                                                    <ContentControl x:Name="PlayniteAchievements_AchievementButton" Opacity="0" Cursor="Hand"
-                                                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
-                                                </Grid>
+                                                    </ToggleButton>
+                                                </StackPanel>
                                                 </Grid>
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,20" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -2151,9 +2192,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>
@@ -2164,9 +2209,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>
@@ -2202,9 +2251,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>
@@ -2215,9 +2268,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>
@@ -2228,9 +2285,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>
@@ -2241,9 +2302,13 @@
                                                             <Style TargetType="Grid">
                                                                 <Setter Property="Visibility" Value="Collapsed"/>
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                            <Condition Binding="{Binding IsChecked, ElementName=PAExpandToggle}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
                                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
+                                                                    </MultiDataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Grid.Style>

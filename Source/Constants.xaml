@@ -28,6 +28,7 @@
     <sys:Boolean x:Key="HideNotificationBadge">False</sys:Boolean>
     <sys:Boolean x:Key="AccentColorOverride">False</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewTrailerClickToPlay">True</sys:Boolean>
+    <sys:Boolean x:Key="PAShowButton">True</sys:Boolean>
     <sys:Boolean x:Key="PAShowProgressBar">True</sys:Boolean>
     <sys:Boolean x:Key="PAShowStats">False</sys:Boolean>
     <sys:Boolean x:Key="PAShowCompactList">True</sys:Boolean>
