@@ -1394,15 +1394,15 @@
                                                         <Style.Triggers>
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding ElementName=SuccessStory_PluginList, Path=Visibility}" Value="Visible" />
-                                                                    <Condition Binding="{Binding ElementName=SuccessStory_PluginCompactList, Path=Visibility}" Value="Visible" />
+                                                                    <Condition Binding="{Binding ElementName=PlayniteAchievements_AchievementDataGrid, Path=Visibility}" Value="Visible" />
+                                                                    <Condition Binding="{Binding ElementName=PlayniteAchievements_AchievementCompactList, Path=Visibility}" Value="Visible" />
                                                                 </MultiDataTrigger.Conditions>
                                                                 <Setter Property="Visibility" Value="Visible" />
                                                             </MultiDataTrigger>
-                                                            <DataTrigger Binding="{PluginSettings Plugin=SuccessStory, Path=HasData}" Value="False">
+                                                            <DataTrigger Binding="{PluginSettings Plugin=PlayniteAchievements, Path=HasData}" Value="False">
                                                                 <Setter Property="Visibility" Value="Collapsed" />
                                                             </DataTrigger>
-                                                            <DataTrigger Binding="{PluginStatus Plugin=playnite-successstory-plugin, Status=Installed}" Value="False">
+                                                            <DataTrigger Binding="{PluginStatus Plugin=PlayniteAchievementsSantodan, Status=Installed}" Value="False">
                                                                 <Setter Property="Visibility" Value="Collapsed" />
                                                             </DataTrigger>
                                                         </Style.Triggers>
@@ -1422,11 +1422,12 @@
                                                             Foreground="{DynamicResource TextBrush}"
                                                             VerticalAlignment="Center" />
 
-                                                    <Button Grid.Column="1"
+                                                    <Grid Grid.Column="1" Margin="0,0,0,-22" VerticalAlignment="Bottom">
+                                                    <Button
                                                             Name="PART_CustomScButton"
                                                             Padding="9,8,14,8"
-                                                            Margin="0,0,0,-22"
-                                                            VerticalAlignment="Bottom"
+                                                            
+                                                            
                                                             BorderThickness="1"
                                                             Cursor="Hand"
                                                             Background="{DynamicResource ControlIdleBackgroundBrush}"
@@ -1490,6 +1491,10 @@
                                                                     Foreground="{DynamicResource TextBrush}"/>
                                                         </StackPanel>
                                                     </Button>
+                                                    <!-- PlayniteAchievements has no PART_CustomScButton support: its own (invisible) button opens the achievements window -->
+                                                    <ContentControl x:Name="PlayniteAchievements_AchievementButton" Opacity="0" Cursor="Hand"
+                                                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                                                </Grid>
                                                 </Grid>
 
                                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,20" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -1497,7 +1502,7 @@
                                                             Style="{DynamicResource BaseTextBlockStyle}"
                                                             Foreground="{DynamicResource TextBrushDarker}"
                                                             Margin="0,0,5,0" />
-                                                    <TextBlock Text="{PluginSettings Plugin=SuccessStory, Path=Unlocked, Mode=OneWay, FallbackValue=0}"
+                                                    <TextBlock Text="{PluginSettings Plugin=PlayniteAchievements, Path=Unlocked, Mode=OneWay, FallbackValue=0}"
                                                             FontWeight="SemiBold"
                                                             Margin="0,0,4.5,0"
                                                             FontSize="{DynamicResource FontSize}"
@@ -1506,7 +1511,7 @@
                                                             <Style TargetType="TextBlock">
                                                                 <Setter Property="Foreground" Value="{DynamicResource GreenBrush}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{PluginSettings Plugin=SuccessStory, Path=Unlocked, Mode=OneWay, FallbackValue=0}" Value="0">
+                                                                    <DataTrigger Binding="{PluginSettings Plugin=PlayniteAchievements, Path=Unlocked, Mode=OneWay, FallbackValue=0}" Value="0">
                                                                         <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}" />
                                                                     </DataTrigger>
                                                                 </Style.Triggers>
@@ -1516,7 +1521,7 @@
                                                     <TextBlock Style="{DynamicResource BaseTextBlockStyle}"
                                                             Foreground="{DynamicResource TextBrushDarker}">
                                                         <Run Text="{DynamicResource LOCMythos_Of}" />
-                                                        <Run Text="{PluginSettings Plugin=SuccessStory, Path=Total, Mode=OneWay, FallbackValue=0}" />
+                                                        <Run Text="{PluginSettings Plugin=PlayniteAchievements, Path=Total, Mode=OneWay, FallbackValue=0}" />
                                                     </TextBlock>
                                                 </StackPanel>
 
@@ -1527,7 +1532,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding ElementName=SuccessStory_PluginCompactList, Path=Visibility}" Value="Visible" />
+                                                                        <Condition Binding="{Binding ElementName=PlayniteAchievements_AchievementCompactList, Path=Visibility}" Value="Visible" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                 </MultiDataTrigger>
@@ -1539,7 +1544,7 @@
                                                             CornerRadius="{DynamicResource ControlCornerRadiusLarge}"
                                                             IsHitTestVisible="False" />
 
-                                                    <ContentControl x:Name="SuccessStory_PluginList" MinHeight="265" Margin="0,-6,0,0" />
+                                                    <ContentControl x:Name="PlayniteAchievements_AchievementDataGrid" MinHeight="265" Margin="0,-6,0,0" />
                                                 </Grid>
 
                                                 <Grid>
@@ -1549,7 +1554,7 @@
                                                             <Style.Triggers>
                                                                 <MultiDataTrigger>
                                                                     <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding ElementName=SuccessStory_PluginCompactList, Path=Visibility}" Value="Collapsed" />
+                                                                        <Condition Binding="{Binding ElementName=PlayniteAchievements_AchievementCompactList, Path=Visibility}" Value="Collapsed" />
                                                                     </MultiDataTrigger.Conditions>
                                                                     <Setter Property="Visibility" Value="Collapsed" />
                                                                 </MultiDataTrigger>
@@ -1561,7 +1566,33 @@
                                                             CornerRadius="{DynamicResource ControlCornerRadiusLarge}"
                                                             IsHitTestVisible="False" />
 
-                                                    <ContentControl x:Name="SuccessStory_PluginCompactList" MinHeight="80" Margin="-15,-6,0,0" />
+                                                    <Grid Tag="{DynamicResource PAScrollableCompactList}">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False">
+                                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <ContentControl x:Name="PlayniteAchievements_AchievementCompactList" MinHeight="80" Margin="-15,-6,0,0" />
+                                                    </Grid>
+                                                    <!-- Legacy +X compact list (PA "Scrollable" migration option off) -->
+                                                    <Grid Tag="{DynamicResource PAScrollableCompactList}">
+                                                        <Grid.Style>
+                                                            <Style TargetType="Grid">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False">
+                                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Grid.Style>
+                                                        <ContentControl x:Name="PlayniteAchievements_PluginCompactList" MinHeight="80" Margin="-15,-6,0,0" />
+                                                    </Grid>
 
                                                     <Border Background="{DynamicResource SuccessStoryCompactGradient}"
                                                             BorderBrush="{DynamicResource ContentBorderBrushOverlay}"

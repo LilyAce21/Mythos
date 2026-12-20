@@ -25,6 +25,7 @@ Constants:
     - DetailsViewTitle: 'Enable Top Margin on Right Panel'
     - DetailsViewDisableLogos: 'Show Cover Instead of Logo'
     - DetailsViewTrailerClickToPlay: 'Show Background Image Until Trailer Is Clicked'
+    - PAScrollableCompactList: 'Achievements: Scrollable Compact List (Off = Legacy +X List)'
     - DetailsViewSteamLinksBar: 'Show Steam Links Bar'
     - DetailsViewGenreFeature: 'Show Genres and Features'
     - DetailsViewDescSubHeader: 'Show Description Header'
