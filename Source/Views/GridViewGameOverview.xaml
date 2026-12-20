@@ -2197,33 +2197,7 @@
                                                             CornerRadius="{DynamicResource ControlCornerRadiusLarge}"
                                                             IsHitTestVisible="False" />
 
-                                                    <Grid Tag="{DynamicResource PAScrollableCompactList}">
-                                                        <Grid.Style>
-                                                            <Style TargetType="Grid">
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False">
-                                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Grid.Style>
-                                                        <ContentControl x:Name="PlayniteAchievements_AchievementCompactList" MinHeight="80" Margin="-15,-6,0,0" />
-                                                    </Grid>
-                                                    <!-- Legacy +X compact list (PA "Scrollable" migration option off) -->
-                                                    <Grid Tag="{DynamicResource PAScrollableCompactList}">
-                                                        <Grid.Style>
-                                                            <Style TargetType="Grid">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False">
-                                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </Grid.Style>
-                                                        <ContentControl x:Name="PlayniteAchievements_PluginCompactList" MinHeight="80" Margin="-15,-6,0,0" />
-                                                    </Grid>
+                                                    <ContentControl x:Name="PlayniteAchievements_AchievementCompactList" MinHeight="80" Margin="-15,-6,0,0" />
 
                                                     <Border Background="{DynamicResource SuccessStoryCompactGradient}"
                                                             BorderBrush="{DynamicResource ContentBorderBrushOverlay}"

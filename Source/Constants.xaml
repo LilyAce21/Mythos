@@ -28,7 +28,6 @@
     <sys:Boolean x:Key="HideNotificationBadge">False</sys:Boolean>
     <sys:Boolean x:Key="AccentColorOverride">False</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewTrailerClickToPlay">True</sys:Boolean>
-    <sys:Boolean x:Key="PAScrollableCompactList">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewDisableLogos">False</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewShowFavorites">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewDescSubHeader">True</sys:Boolean>
