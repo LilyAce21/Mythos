@@ -77,7 +77,7 @@
                                 </Border>
                                 <Grid x:Name="SidebarHost">
                                     <!-- Thin invisible strip at the bottom edge; hovering it reveals the bottom sidebar -->
-                                    <Border x:Name="SidebarHoverZone" Height="8" VerticalAlignment="Bottom"
+                                    <Border x:Name="SidebarHoverZone" Height="24" VerticalAlignment="Bottom"
                                             Background="Transparent" Panel.ZIndex="998"
                                             Tag="{DynamicResource SidebarBottomMode}">
                                         <Border.Style>
