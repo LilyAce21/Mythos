@@ -12,8 +12,34 @@
                             d:DesignWidth="1280" d:DesignHeight="960"
                             d:DataContext="{x:Static DesignMainViewModel.DesignIntance}">
 
-                        <GridViewGameOverview x:Name="PART_ControlGameView"
-                                            DockPanel.Dock="{Settings GridViewDetailsPosition}" />
+                        <ContentControl x:Name="PART_ControlGameView"
+                                        DockPanel.Dock="{Settings GridViewDetailsPosition}"
+                                        Focusable="False" IsTabStop="False"
+                                        Tag="{DynamicResource GridViewDetailsOverview}">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ContentControl">
+                                                <GridViewGameOverview />
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Width" Value="{DynamicResource GridDetailsMaxWidth}"/>
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ContentControl">
+                                                        <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyle}" />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
 
                         <Grid DockPanel.Dock="Left" Margin="0,-80,0,0">
                             <Grid.RowDefinitions>

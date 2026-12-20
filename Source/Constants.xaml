@@ -44,6 +44,15 @@
     <sys:Boolean x:Key="GridViewCloseButton">True</sys:Boolean>
     <sys:Boolean x:Key="GridViewCoverZoomOnHover">True</sys:Boolean>
     <sys:Boolean x:Key="GridViewHideZoomSlider">False</sys:Boolean>
+    <sys:Boolean x:Key="GridViewDetailsOverview">False</sys:Boolean>
+    <sys:Double x:Key="GridDetailsMaxWidth">900</sys:Double>
+    <sys:Boolean x:Key="GridDetailsTitle">True</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsDisableLogos">False</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsSteamLinksBar">True</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsGenreFeature">True</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsDescSubHeader">True</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsSocialSubHeader">True</sys:Boolean>
+    <sys:Boolean x:Key="GridDetailsTruncateDescription">False</sys:Boolean>
     <sys:Boolean x:Key="GridViewCoverDisplayLibraryBanner">False</sys:Boolean>
     <VerticalAlignment x:Key="GridViewCoverLibraryBannerAlign">Top</VerticalAlignment>
     <!-- Implemented Modifiers -->

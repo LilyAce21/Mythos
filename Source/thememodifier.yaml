@@ -36,6 +36,16 @@ Constants:
     - GridViewCloseButton: 'Show Details Panel Close Button'
     - GridViewCoverCloudIcon: 'Show Cloud Icon on Uninstalled Games'
     - GridViewHideZoomSlider: 'Hide Zoom Slider (AutoGrid Users)'
+    - GridViewDetailsOverview: 'Show Full Details Overview (Requires Theme Restart)'
+    - "Grid Details Overview"
+    - GridDetailsMaxWidth(600,1400): 'Overview Width'
+    - GridDetailsTitle: 'Enable Top Margin on Right Panel'
+    - GridDetailsDisableLogos: 'Show Cover Instead of Logo'
+    - GridDetailsSteamLinksBar: 'Show Steam Links Bar'
+    - GridDetailsGenreFeature: 'Show Genres and Features'
+    - GridDetailsDescSubHeader: 'Show Description Header'
+    - GridDetailsSocialSubHeader: 'Show Social Links Header'
+    - GridDetailsTruncateDescription: 'Truncate Descriptions'
     - "Terminology"
     - LOCPlayGame: 'Launch Button Label'
     - LOCMythos_More: 'Manage Button Label'
