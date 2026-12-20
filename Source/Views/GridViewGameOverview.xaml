@@ -652,7 +652,7 @@
                                           Style="{DynamicResource DetailsScrollViewer}"
                                           x:Name="PART_ScrollViewHost">
 
-                                <Grid MaxWidth="{DynamicResource GridDetailsMaxWidth}" Margin="25,0,50,0" SnapsToDevicePixels="True">
+                                <Grid Margin="25,0,50,0" SnapsToDevicePixels="True">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="300"/>
