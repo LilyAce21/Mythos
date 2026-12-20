@@ -1,0 +1,53 @@
+Constants:
+    - "Accent Colors"
+    - AccentIdleBrush: 'Primary Accent'
+    - AccentIdleBrushDarker: 'Accent Dark (~20%)'
+    - AccentHighlightBrush: 'Accent Light (~20%)'
+    - AccentColorOverride: 'Accent Override'
+    - "Top Panel"
+    - SearchBoxWidth(125,200): 'Search Box Width'
+    - TopPanelSquareStyle: 'Rounded Square Mode'
+    - TopPanelSeparator: 'Show Plugin Separator'
+    - UseNavigationButtons: 'Navigation Buttons (ThemeExtras Addon)'
+    - "General"
+    - UseFloatingSidebar: 'Floating Sidebar'
+    - UseFloatingFilterPanel: 'Floating Filter Panel'
+    - HideGestureKeys: 'Hide Keyboard Shortcuts in Menus'
+    - PlayButtonIcon: 'Play Buttons Use an Icon'
+    - InstallButtonIcon: 'Install Buttons Use an Icon'
+    - "Details List"
+    - DetailsViewShowFavorites: 'Show Star Icon on Favorites'
+    - DetailsViewScrollbar: 'Show Vertical Scrollbar'
+    - DetailsViewSortingName: 'Prefer "Sorting Name" When Available'
+    - "Details Overview"
+    - DetailsViewMaxWidth(1000,1800): 'Overview Width'
+    - DetailsViewTitle: 'Enable Top Margin on Right Panel'
+    - DetailsViewDisableLogos: 'Show Cover Instead of Logo'
+    - DetailsViewSteamLinksBar: 'Show Steam Links Bar'
+    - DetailsViewGenreFeature: 'Show Genres and Features'
+    - DetailsViewDescSubHeader: 'Show Description Header'
+    - DetailsViewSocialSubHeader: 'Show Social Links Header'
+    - DetailsViewTruncateDescription: 'Truncate Descriptions'
+    - "Grid View"
+    - GridViewDetailsPanel: 'Enable Details Panel'
+    - GridViewShowFavorites: 'Show Favorites Badge'
+    - GridViewCoverZoomOnHover: 'Zoom Cover on Hover'
+    - GridViewPlayButtons: 'Show Play Button on Hover'
+    - GridViewCloseButton: 'Show Details Panel Close Button'
+    - GridViewCoverCloudIcon: 'Show Cloud Icon on Uninstalled Games'
+    - GridViewHideZoomSlider: 'Hide Zoom Slider (AutoGrid Users)'
+    - "Terminology"
+    - LOCPlayGame: 'Launch Button Label'
+    - LOCMythos_More: 'Manage Button Label'
+    - LOCMythos_Edit: 'Settings Button Label'
+    - LOCMythos_Tags: 'Tag Section Label'
+    - LOCMythos_SocialLinks: 'Social Links Section Label'
+    - LOCMythos_AchievementsTitle: 'Achievements Section Label'
+    - "Advanced"
+    - UseMythosLogo: 'Use Mythos Icon as Menu Button'
+    - HideNotificationBadge: 'Hide Notification Badge'
+    - HideSidebarStatistics: 'Hide Statistics from Sidebar (English Only; Requires Restart)'
+    - GridViewCoverPlatformIcon: 'Show Grid Source Icons (WIP)'
+    - GridViewCoverDisplayLibraryBanner: 'Library Banners (WIP)'
+    - GridViewCoverLibraryBannerAlign: 'Banner Alignment (WIP)'
+    - LOCMythos_PlayNA: 'Play Button Label When Set to "NA"'
