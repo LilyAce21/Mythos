@@ -6,6 +6,8 @@
     
     <ControlTemplate x:Key="SidebarBottomTemplate" TargetType="{x:Type Sidebar}">
         <Grid x:Name="FloatingWrapper" Margin="8">
+            <Border Background="{DynamicResource ControlBackgroundBrush}"
+                    CornerRadius="{DynamicResource SidebarCornerRadius}"/>
             <Border Background="{DynamicResource GlassControlBrushLight}"
                     CornerRadius="{DynamicResource SidebarCornerRadius}"/>
             <Border x:Name="BorderContentHolder">
@@ -259,7 +261,7 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <ThicknessAnimation Storyboard.TargetProperty="Margin"
-                                                From="0,0,0,0" To="0,0,0,-130" Duration="0:0:0.25">
+                                                To="0,0,0,-130" Duration="0:0:0.25">
                                 <ThicknessAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseIn"/>
                                 </ThicknessAnimation.EasingFunction>
@@ -271,7 +273,7 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <ThicknessAnimation Storyboard.TargetProperty="Margin"
-                                                From="0,0,0,-130" To="0,0,0,0" Duration="0:0:0.25">
+                                                To="0,0,0,0" Duration="0:0:0.25">
                                 <ThicknessAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut"/>
                                 </ThicknessAnimation.EasingFunction>
