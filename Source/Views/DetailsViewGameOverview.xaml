@@ -695,6 +695,15 @@
                                                 <Viewbox Stretch="Uniform">
                                                     <Rectangle Width="16" Height="9" Fill="Transparent" IsHitTestVisible="True"/>
                                                 </Viewbox>
+                                                <!-- Click anywhere on the playing trailer to pause it and return to the background image -->
+                                                <Button Focusable="False" Cursor="Hand"
+                                                        Command="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl, Path=Content.VideoPauseCommand}">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="Transparent"/>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
 
                                                 <!-- Play/Pause buttons -->
                                                 <Grid HorizontalAlignment="Left"
@@ -907,11 +916,18 @@
 
                                             </Grid>
 
-                                            <Grid x:Name="PART_ImageContainer">
+                                            <Grid x:Name="PART_ImageContainer" Background="Transparent" Tag="{DynamicResource DetailsViewTrailerClickToPlay}">
                                                 <Grid.Style>
                                                     <Style TargetType="Grid">
                                                         <Setter Property="Visibility" Value="Collapsed"/>
                                                         <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                    <Condition Binding="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl, Path=Content.SettingsModel.Settings.IsVideoPlaying, FallbackValue=False}" Value="False"/>
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </MultiDataTrigger>
                                                             <DataTrigger Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsAnyVideoAvailable}" Value="False">
                                                                 <Setter Property="Visibility" Value="Visible"/>
                                                             </DataTrigger>
@@ -939,6 +955,16 @@
                                                         </VisualBrush>
                                                     </FadeImage.OpacityMask>
                                                 </FadeImage>
+
+                                                <!-- Click the background image to play the trailer -->
+                                                <Button Focusable="False" Cursor="Hand"
+                                                        Command="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl, Path=Content.VideoPlayCommand}">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="Transparent"/>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
                                             </Grid>
 
                                             <Grid>

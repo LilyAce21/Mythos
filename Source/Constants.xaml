@@ -26,6 +26,7 @@
     <sys:Boolean x:Key="UseMythosLogo">False</sys:Boolean>
     <sys:Boolean x:Key="HideNotificationBadge">False</sys:Boolean>
     <sys:Boolean x:Key="AccentColorOverride">False</sys:Boolean>
+    <sys:Boolean x:Key="DetailsViewTrailerClickToPlay">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewDisableLogos">False</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewShowFavorites">True</sys:Boolean>
     <sys:Boolean x:Key="DetailsViewDescSubHeader">True</sys:Boolean>
@@ -46,6 +47,8 @@
     <sys:Boolean x:Key="GridViewHideZoomSlider">False</sys:Boolean>
     <sys:Boolean x:Key="GridViewDetailsOverview">False</sys:Boolean>
     <sys:Double x:Key="GridDetailsMaxWidth">900</sys:Double>
+    <sys:Boolean x:Key="GridDetailsTrailerClickToPlay">True</sys:Boolean>
+    <sys:Double x:Key="GridViewDetailsWidth">300</sys:Double>
     <sys:Boolean x:Key="GridDetailsTitle">True</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsDisableLogos">False</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsSteamLinksBar">True</sys:Boolean>
