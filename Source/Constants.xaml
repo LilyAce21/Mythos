@@ -48,7 +48,7 @@
     <sys:Boolean x:Key="GridViewDetailsOverview">False</sys:Boolean>
     <sys:Double x:Key="GridDetailsMaxWidth">900</sys:Double>
     <sys:Boolean x:Key="GridDetailsTrailerClickToPlay">True</sys:Boolean>
-    <sys:Double x:Key="GridViewDetailsWidth">300</sys:Double>
+    <sys:Double x:Key="GridViewListMaxWidth">3000</sys:Double>
     <sys:Boolean x:Key="GridDetailsTitle">True</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsDisableLogos">False</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsSteamLinksBar">True</sys:Boolean>

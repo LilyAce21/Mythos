@@ -37,7 +37,7 @@ Constants:
     - GridViewCloseButton: 'Show Details Panel Close Button'
     - GridViewCoverCloudIcon: 'Show Cloud Icon on Uninstalled Games'
     - GridViewHideZoomSlider: 'Hide Zoom Slider (AutoGrid Users)'
-    - GridViewDetailsWidth(300,600): 'Details Panel Width (Compact Panel)'
+    - GridViewListMaxWidth(500,3000): 'Cover List Max Width (Lower = Narrower)'
     - GridViewDetailsOverview: 'Show Full Details Overview (Requires Theme Restart)'
     - "Grid Details Overview"
     - GridDetailsMaxWidth(600,1400): 'Overview Width'

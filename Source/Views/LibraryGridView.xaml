@@ -41,7 +41,7 @@
                             </ContentControl.Style>
                         </ContentControl>
 
-                        <Grid DockPanel.Dock="Left" Margin="0,-80,0,0">
+                        <Grid DockPanel.Dock="Left" Margin="0,-80,0,0" HorizontalAlignment="Left" MaxWidth="{DynamicResource GridViewListMaxWidth}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
