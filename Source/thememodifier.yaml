@@ -51,6 +51,7 @@ Constants:
     - GridViewDetailsOverview: 'Show Full Details Overview (Requires Theme Restart)'
     - "Grid Details Overview"
     - GridDetailsMaxWidth(600,1400): 'Overview Width (Minimum; Grows When Cover List Is Narrowed)'
+    - GridDetailsLogoInBackground: 'Wide Layout: Logo in Background Image, Right Column Below (Requires Theme Restart)'
     - GridDetailsTitle: 'Enable Top Margin on Right Panel'
     - GridDetailsDisableLogos: 'Show Cover Instead of Logo'
     - GridDetailsTrailerClickToPlay: 'Show Background Image Until Trailer Is Clicked'

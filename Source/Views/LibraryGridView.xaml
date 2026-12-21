@@ -34,15 +34,38 @@
                                                             <Border x:Name="ListCapProbe" Width="{DynamicResource GridViewListMaxWidth}" Visibility="Collapsed"/>
                                                             <Border x:Name="MinWidthProbe" Width="{DynamicResource GridDetailsMaxWidth}" Visibility="Collapsed"/>
                                                             <!-- Fills all space the narrowed cover list gives up, never less than the Overview Width setting -->
-                                                            <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyle}">
-                                                                <DetailsViewGameOverview.Width>
+                                                            <ContentControl Focusable="False" IsTabStop="False" Tag="{DynamicResource GridDetailsLogoInBackground}">
+                                                                <ContentControl.Width>
                                                                     <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="Max(x-y,z)">
                                                                         <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=DockPanel}"/>
                                                                         <Binding Path="Width" ElementName="ListCapProbe"/>
                                                                         <Binding Path="Width" ElementName="MinWidthProbe"/>
                                                                     </MultiBinding>
-                                                                </DetailsViewGameOverview.Width>
-                                                            </DetailsViewGameOverview>
+                                                                </ContentControl.Width>
+                                                                <ContentControl.Style>
+                                                                    <Style TargetType="ContentControl">
+                                                                        <Setter Property="Template">
+                                                                            <Setter.Value>
+                                                                                <ControlTemplate TargetType="ContentControl">
+                                                                                    <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyle}" />
+                                                                                </ControlTemplate>
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                        <Style.Triggers>
+                                                                            <!-- Wide layout: logo in the background image, right column below it -->
+                                                                            <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                                                <Setter Property="Template">
+                                                                                    <Setter.Value>
+                                                                                        <ControlTemplate TargetType="ContentControl">
+                                                                                            <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyleAlt}" />
+                                                                                        </ControlTemplate>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </ContentControl.Style>
+                                                            </ContentControl>
                                                         </Grid>
                                                     </ControlTemplate>
                                                 </Setter.Value>
