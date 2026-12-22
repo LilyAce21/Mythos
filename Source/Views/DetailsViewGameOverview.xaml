@@ -967,7 +967,31 @@
                                                 </Button>
                                             </Grid>
 
-                                            <Grid>
+                                            <!-- With "Show Cover Instead of Logo" on, the cover stays in the right column and the game logo moves onto the background image,
+                                                     placed by ExtraMetadataLoader's logo alignment setting (same behavior as the grid view wide layout) -->
+                                                <Grid Margin="30" IsHitTestVisible="False" Tag="{DynamicResource DetailsViewDisableLogos}">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                            <Style.Triggers>
+                                                                <MultiDataTrigger>
+                                                                    <MultiDataTrigger.Conditions>
+                                                                        <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                                                        <Condition Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=EnableLogos, FallbackValue=False}" Value="True"/>
+                                                                        <Condition Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsLogoAvailable, FallbackValue=False}" Value="True"/>
+                                                                        <Condition Binding="{Binding ElementName=ExtraMetadataLoader_VideoLoaderControl, Path=Content.SettingsModel.Settings.IsVideoPlaying, FallbackValue=False}" Value="False"/>
+                                                                    </MultiDataTrigger.Conditions>
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </MultiDataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <ContentControl x:Name="ExtraMetadataLoader_LogoLoaderControl_DisableOpacityAnimation"
+                                                                    HorizontalAlignment="{PluginSettings Plugin=ExtraMetadataLoader, Path=LogoHorizontalAlignment, FallbackValue=Center}"
+                                                                    VerticalAlignment="{PluginSettings Plugin=ExtraMetadataLoader, Path=LogoVerticalAlignment, FallbackValue=Center}"/>
+                                                </Grid>
+
+                                                <Grid>
                                                 <Border BorderBrush="{DynamicResource ContentBorderBrushOverlay}"
                                                         BorderThickness="1"
                                                         CornerRadius="{DynamicResource VideoCornerRadius}"
