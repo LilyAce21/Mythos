@@ -89,6 +89,12 @@ def alt_block(block):
                                                         </Style>
                                                     </Grid.Style>'''.replace('\n',NL)+NL+
  logo.rstrip()+NL+'                                                </Grid>'+NL+NL+'                                                ')
+    wo=('<Grid IsHitTestVisible="False" Tag="{DynamicResource GridDetailsLogoOnBackground}">'+NL+
+        '                                                    <Grid.Style><Style TargetType="Grid"><Setter Property="Visibility" Value="Visible"/><Style.Triggers>'
+        '<DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="False"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>'
+        '</Style.Triggers></Style></Grid.Style>'+NL+'                                                    ')
+    overlay=overlay.rstrip(' ').rstrip(NL)
+    overlay=wo+overlay+NL+'                                                </Grid>'+NL+NL+'                                                '
     anchor=re.compile(r'<Grid>\r\n\s*<Border BorderBrush="\{DynamicResource ContentBorderBrushOverlay\}"\r\n\s*BorderThickness="1"\r\n\s*CornerRadius="\{DynamicResource VideoCornerRadius\}"')
     ms=[m for m in anchor.finditer(b)]
     assert len(ms)==1, len(ms)

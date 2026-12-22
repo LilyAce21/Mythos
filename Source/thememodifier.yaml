@@ -24,7 +24,13 @@ Constants:
     - DetailsViewMaxWidth(1000,1800): 'Overview Width'
     - DetailsViewTitle: 'Enable Top Margin on Right Panel'
     - DetailsViewDisableLogos: 'Show Cover Instead of Logo'
+    - DetailsViewLogoOnBackground: 'Show Logo on Background Image (When Cover Is Shown Instead of Logo)'
     - DetailsViewTrailerClickToPlay: 'Show Background Image Until Trailer Is Clicked'
+    - DetailsViewSteamLinksBar: 'Show Steam Links Bar'
+    - DetailsViewGenreFeature: 'Show Genres and Features'
+    - DetailsViewDescSubHeader: 'Show Description Header'
+    - DetailsViewSocialSubHeader: 'Show Social Links Header'
+    - DetailsViewTruncateDescription: 'Truncate Descriptions'
     - "PlayniteAchievements Integration"
     - PAShowButton: 'Achievements: Show Button (Opens Achievements Window)'
     - PAShowProgressBar: 'Achievements: Show Progress Bar (When Expanded)'
@@ -34,11 +40,6 @@ Constants:
     - PAShowViewItem: 'Achievements: Show View Item (When Expanded)'
     - PAShowPieChart: 'Achievements: Show Pie Chart (When Expanded)'
     - PAShowBarChart: 'Achievements: Show Bar Chart (When Expanded)'
-    - DetailsViewSteamLinksBar: 'Show Steam Links Bar'
-    - DetailsViewGenreFeature: 'Show Genres and Features'
-    - DetailsViewDescSubHeader: 'Show Description Header'
-    - DetailsViewSocialSubHeader: 'Show Social Links Header'
-    - DetailsViewTruncateDescription: 'Truncate Descriptions'
     - "Grid View"
     - GridViewDetailsPanel: 'Enable Details Panel'
     - GridViewShowFavorites: 'Show Favorites Badge'
@@ -52,6 +53,7 @@ Constants:
     - "Grid Details Overview"
     - GridDetailsMaxWidth(600,1400): 'Overview Width (Minimum; Grows When Cover List Is Narrowed)'
     - GridDetailsLogoInBackground: 'Wide Layout: Logo in Background Image, Right Column Below (Requires Theme Restart)'
+    - GridDetailsLogoOnBackground: 'Wide Layout: Show Logo on Background Image'
     - GridDetailsTitle: 'Enable Top Margin on Right Panel'
     - GridDetailsDisableLogos: 'Show Cover Instead of Logo'
     - GridDetailsTrailerClickToPlay: 'Show Background Image Until Trailer Is Clicked'
