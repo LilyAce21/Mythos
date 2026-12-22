@@ -949,7 +949,31 @@
                                                         </Style>
                                             </StackPanel.Resources>
 
-                                                    <!-- Comp Status -->
+                                                    <!-- Time Played -->
+                                                    <Border x:Name="PART_ElemPlayTime" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_PlayTime}" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Name="PART_TextPlayTime" HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <!-- Recent Activity -->
+                                                    <Border x:Name="PART_ElemLastPlayed" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_RecentActivity}" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Name="PART_TextLastActivity" HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                                        </Grid>
+                                                    </Border>
+
+                                                                                                        <!-- Comp Status -->
                                                     <Border x:Name="PART_ElemCompletionStatus" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
@@ -1039,30 +1063,6 @@
                                                             </Grid.ColumnDefinitions>
                                                             <Label Grid.Column="0" Content="{DynamicResource LOCInstallSizeLabel}" VerticalAlignment="Center"/>
                                                             <TextBlock Grid.Column="1" Name="PART_TextInstallSize" HorizontalAlignment="Right" Margin="0,0,4,0"/>
-                                                        </Grid>
-                                                    </Border>
-
-                                                    <!-- Time Played -->
-                                                    <Border x:Name="PART_ElemPlayTime" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_PlayTime}" VerticalAlignment="Center"/>
-                                                            <TextBlock Grid.Column="1" Name="PART_TextPlayTime" HorizontalAlignment="Right" Margin="0,0,4,0"/>
-                                                        </Grid>
-                                                    </Border>
-
-                                                    <!-- Recent Activity -->
-                                                    <Border x:Name="PART_ElemLastPlayed" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_RecentActivity}" VerticalAlignment="Center"/>
-                                                            <TextBlock Grid.Column="1" Name="PART_TextLastActivity" HorizontalAlignment="Right" Margin="0,0,4,0"/>
                                                         </Grid>
                                                     </Border>
 
@@ -2812,7 +2812,31 @@
                                                         </Style>
                                             </StackPanel.Resources>
 
-                                                    <!-- Comp Status -->
+                                                    <!-- Time Played -->
+                                                    <Border x:Name="PART_ElemPlayTime" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_PlayTime}" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Name="PART_TextPlayTime" HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                                        </Grid>
+                                                    </Border>
+
+                                                    <!-- Recent Activity -->
+                                                    <Border x:Name="PART_ElemLastPlayed" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_RecentActivity}" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Name="PART_TextLastActivity" HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                                        </Grid>
+                                                    </Border>
+
+                                                                                                        <!-- Comp Status -->
                                                     <Border x:Name="PART_ElemCompletionStatus" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
@@ -2902,30 +2926,6 @@
                                                             </Grid.ColumnDefinitions>
                                                             <Label Grid.Column="0" Content="{DynamicResource LOCInstallSizeLabel}" VerticalAlignment="Center"/>
                                                             <TextBlock Grid.Column="1" Name="PART_TextInstallSize" HorizontalAlignment="Right" Margin="0,0,4,0"/>
-                                                        </Grid>
-                                                    </Border>
-
-                                                    <!-- Time Played -->
-                                                    <Border x:Name="PART_ElemPlayTime" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_PlayTime}" VerticalAlignment="Center"/>
-                                                            <TextBlock Grid.Column="1" Name="PART_TextPlayTime" HorizontalAlignment="Right" Margin="0,0,4,0"/>
-                                                        </Grid>
-                                                    </Border>
-
-                                                    <!-- Recent Activity -->
-                                                    <Border x:Name="PART_ElemLastPlayed" Padding="0,11,0,11" BorderBrush="{DynamicResource ContentBorderBrushOverlay}" BorderThickness="0,0,0,1" >
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
-                                                                <ColumnDefinition Width="*" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <Label Grid.Column="0" Content="{DynamicResource LOCMythos_RecentActivity}" VerticalAlignment="Center"/>
-                                                            <TextBlock Grid.Column="1" Name="PART_TextLastActivity" HorizontalAlignment="Right" Margin="0,0,4,0"/>
                                                         </Grid>
                                                     </Border>
 
