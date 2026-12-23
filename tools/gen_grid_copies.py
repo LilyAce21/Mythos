@@ -108,6 +108,44 @@ def _cut(b, start, end, include_end=False):
     i=b.index(start); j=b.index(end,i)+(len(end) if include_end else 0)
     return b[:i], b[i:j], b[j:]
 
+
+def _smoother(t): return t*t*t*(t*(6*t-15)+10)
+HFADE=''.join('{I}                    <GradientStop Color="#%02X000000" Offset="%.2f"/>\n'%(round(0.9*(1-_smoother(i/20))*255), i/20) for i in range(21))
+VFADE=''.join('{I}                <GradientStop Color="#%02X000000" Offset="%.2f"/>\n'%(round((1-0.72*_smoother(i/20))*255), i/20) for i in range(21))
+def _composite(extra_attr='', mask=''):
+    return ('{I}        <StackPanel Orientation="Horizontal" '+extra_attr+'>\n'+mask+
+'{I}            <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}">\n'
+'{I}                <Rectangle.Width>\n'
+'{I}                    <MultiBinding Converter="{{StaticResource MathConverter}}" ConverterParameter="Max(x,y)+60">\n'
+'{I}                        <Binding Path="ActualWidth" ElementName="GridHeroInfo"/>\n'
+'{I}                        <Binding Path="ActualWidth" ElementName="GridHeroLogoBox"/>\n'
+'{I}                    </MultiBinding>\n'
+'{I}                </Rectangle.Width>\n'
+'{I}                <Rectangle.OpacityMask>\n'
+'{I}                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">\n'
+'{I}                        <GradientStop Color="#FF000000" Offset="0"/>\n'
+'{I}                        <GradientStop Color="#E6000000" Offset="1"/>\n'
+'{I}                    </LinearGradientBrush>\n'
+'{I}                </Rectangle.OpacityMask>\n'
+'{I}            </Rectangle>\n'
+'{I}            <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}" Width="{{Binding Path=Width, ElementName=HeroFadeProbe}}">\n'
+'{I}                <Rectangle.OpacityMask>\n'
+'{I}                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">\n'+HFADE+
+'{I}                    </LinearGradientBrush>\n'
+'{I}                </Rectangle.OpacityMask>\n'
+'{I}            </Rectangle>\n'
+'{I}        </StackPanel>\n')
+DARK=('{I}    <!-- Darkening: down the whole left side. Solid behind the logo and info text (not the buttons), a long eased fade to the right,\n'
+'{I}         and a soft fade (never to zero) going up past the logo. -->\n'
+'{I}    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Stretch">\n'
+'{I}        <Grid.Opacity>\n'
+'{I}            <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>\n'
+'{I}        </Grid.Opacity>\n'
+'{I}        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>\n'
++_composite('Grid.Row="0"', '{I}            <StackPanel.OpacityMask>\n{I}            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">\n'+VFADE+'{I}            </LinearGradientBrush>\n{I}            </StackPanel.OpacityMask>\n').replace('<StackPanel Orientation="Horizontal" Grid.Row="0">','<StackPanel Grid.Row="0" Orientation="Horizontal">')
++_composite('Grid.Row="1"', '{I}            <StackPanel.Height>\n{I}                <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+110"/>\n{I}            </StackPanel.Height>\n')
++'{I}    </Grid>\n')
+
 def apply_hero(b, logo):
     # --- cut the play/install + manage/settings buttons out of the right column
     play_i=b.index('<Button Name="PART_ButtonPlayAction"')
@@ -232,6 +270,7 @@ def apply_hero(b, logo):
 {I}            </ItemsControl.ItemTemplate>
 {I}        </ItemsControl>
 {I}    </Grid>"""
+    DARK_=DARK.replace('{{','{').replace('}}','}').replace('{I}',I)
     hero=f"""<!-- Hero header: darkening gradient (bottom-left, sized from the header) + logo, info, genres and buttons. -->
 {I}<Grid x:Name="GridHeroLayer">
 {I}    <Grid.Style>
@@ -247,45 +286,13 @@ def apply_hero(b, logo):
 {I}    <Border x:Name="HeroDarknessProbe" Width="{{DynamicResource GridDetailsHeroDarkness}}" Visibility="Collapsed"/>
 {I}    <Border x:Name="HeroFadeProbe" Width="{{DynamicResource GridDetailsHeroFadeWidth}}" Visibility="Collapsed"/>
 {I}    <Border x:Name="HeroButtonOpacityProbe" Width="{{DynamicResource GridDetailsHeroButtonOpacity}}" Visibility="Collapsed"/>
-{I}    <!-- Darkening: full height down the left side. Solid behind the text, then a long eased fade (no visible cut-off edge). -->
-{I}    <StackPanel Orientation="Horizontal" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Stretch">
-{I}        <StackPanel.Opacity>
-{I}            <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>
-{I}        </StackPanel.Opacity>
-{I}        <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}">
-{I}            <Rectangle.Width>
-{I}                <Binding Path="ActualWidth" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+90"/>
-{I}            </Rectangle.Width>
-{I}            <Rectangle.OpacityMask>
-{I}                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-{I}                    <GradientStop Color="#FF000000" Offset="0"/>
-{I}                    <GradientStop Color="#E6000000" Offset="1"/>
-{I}                </LinearGradientBrush>
-{I}            </Rectangle.OpacityMask>
-{I}        </Rectangle>
-{I}        <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}" Width="{{Binding Path=Width, ElementName=HeroFadeProbe}}">
-{I}            <Rectangle.OpacityMask>
-{I}                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-{I}                <GradientStop Color="#E6000000" Offset="0.0"/>
-{I}                <GradientStop Color="#DE000000" Offset="0.1"/>
-{I}                <GradientStop Color="#CC000000" Offset="0.2"/>
-{I}                <GradientStop Color="#B2000000" Offset="0.3"/>
-{I}                <GradientStop Color="#91000000" Offset="0.4"/>
-{I}                <GradientStop Color="#73000000" Offset="0.5"/>
-{I}                <GradientStop Color="#54000000" Offset="0.6"/>
-{I}                <GradientStop Color="#38000000" Offset="0.7"/>
-{I}                <GradientStop Color="#1F000000" Offset="0.8"/>
-{I}                <GradientStop Color="#0D000000" Offset="0.9"/>
-{I}                <GradientStop Color="#00000000" Offset="1.0"/>
-{I}                </LinearGradientBrush>
-{I}            </Rectangle.OpacityMask>
-{I}        </Rectangle>
-{I}    </StackPanel>
+{DARK_}
 {I}    <StackPanel x:Name="GridHeroHeader" Margin="44,0,44,38" HorizontalAlignment="Left" VerticalAlignment="Bottom" MaxWidth="900">
-{I}        <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,18"
+{I}        <Viewbox x:Name="GridHeroLogoBox" Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,18"
 {I}                 MaxWidth="{{DynamicResource GridDetailsHeroLogoWidth}}" MaxHeight="{{DynamicResource GridDetailsHeroLogoHeight}}">
 {I}            {logo.strip()}
 {I}        </Viewbox>
+{I}        <StackPanel x:Name="GridHeroInfo" HorizontalAlignment="Left">
 {I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,4" HorizontalAlignment="Left" TextElement.FontWeight="Medium">
 {I}            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.3" ScaleY="1.3"/></StackPanel.LayoutTransform>
 {I}            {dev_border}
@@ -295,6 +302,7 @@ def apply_hero(b, logo):
 {I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,16" HorizontalAlignment="Left">
 {I}            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.12" ScaleY="1.12"/></StackPanel.LayoutTransform>
 {I}            {pub_border}
+{I}        </StackPanel>
 {I}        </StackPanel>
 {I}        {genre_chips}
 {I}        <StackPanel Orientation="Horizontal">
