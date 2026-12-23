@@ -57,7 +57,31 @@
                                                                                 <Setter Property="Template">
                                                                                     <Setter.Value>
                                                                                         <ControlTemplate TargetType="ContentControl">
-                                                                                            <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyleAlt}" />
+                                                                                            <ContentControl Focusable="False" IsTabStop="False" Tag="{DynamicResource GridDetailsHeroHeader}">
+                                    <ContentControl.Style>
+                                        <Style TargetType="ContentControl">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ContentControl">
+                                                        <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyleAlt}" />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <!-- Hero header: logo, info, genres and buttons over the background image -->
+                                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ContentControl">
+                                                                <DetailsViewGameOverview Style="{DynamicResource GridDetailsOverviewStyleHero}" />
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ContentControl.Style>
+                                </ContentControl>
                                                                                         </ControlTemplate>
                                                                                     </Setter.Value>
                                                                                 </Setter>
