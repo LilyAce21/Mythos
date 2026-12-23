@@ -111,7 +111,7 @@ def _cut(b, start, end, include_end=False):
 
 def _smoother(t): return t*t*t*(t*(6*t-15)+10)
 HFADE=''.join('{I}                    <GradientStop Color="#%02X000000" Offset="%.2f"/>\n'%(round(0.9*(1-_smoother(i/20))*255), i/20) for i in range(21))
-VFADE=''.join('{I}                <GradientStop Color="#%02X000000" Offset="%.2f"/>\n'%(round((1-0.72*_smoother(i/20))*255), i/20) for i in range(21))
+VFADE=''.join('{I}                <GradientStop Color="#%02X000000" Offset="%.2f"/>\n'%(round((1-_smoother(i/20))*255), i/20) for i in range(21))
 def _composite(extra_attr='', mask=''):
     return ('{I}        <StackPanel Orientation="Horizontal" '+extra_attr+'>\n'+mask+
 '{I}            <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}">\n'
@@ -135,15 +135,15 @@ def _composite(extra_attr='', mask=''):
 '{I}                </Rectangle.OpacityMask>\n'
 '{I}            </Rectangle>\n'
 '{I}        </StackPanel>\n')
-DARK=('{I}    <!-- Darkening: down the whole left side. Solid behind the logo and info text (not the buttons), a long eased fade to the right,\n'
-'{I}         and a soft fade (never to zero) going up past the logo. -->\n'
-'{I}    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Stretch">\n'
+DARK=('{I}    <!-- Darkening: anchored bottom-left. Solid behind the logo and info text (not the buttons); both the fade to the right and the fade upward\n'
+'{I}         use the same long, eased curve that ends at zero, so there is no visible edge. -->\n'
+'{I}    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom">\n'
 '{I}        <Grid.Opacity>\n'
 '{I}            <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>\n'
 '{I}        </Grid.Opacity>\n'
-'{I}        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>\n'
-+_composite('Grid.Row="0"', '{I}            <StackPanel.OpacityMask>\n{I}            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">\n'+VFADE+'{I}            </LinearGradientBrush>\n{I}            </StackPanel.OpacityMask>\n').replace('<StackPanel Orientation="Horizontal" Grid.Row="0">','<StackPanel Grid.Row="0" Orientation="Horizontal">')
-+_composite('Grid.Row="1"', '{I}            <StackPanel.Height>\n{I}                <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+110"/>\n{I}            </StackPanel.Height>\n')
+'{I}        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>\n'
++_composite('Grid.Row="0" Height="{{Binding Path=Width, ElementName=HeroFadeProbe}}"', '{I}            <StackPanel.OpacityMask>\n{I}            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">\n'+VFADE+'{I}            </LinearGradientBrush>\n{I}            </StackPanel.OpacityMask>\n')
++_composite('Grid.Row="1"', '{I}            <StackPanel.Height>\n{I}                <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+70"/>\n{I}            </StackPanel.Height>\n')
 +'{I}    </Grid>\n')
 
 def apply_hero(b, logo):
