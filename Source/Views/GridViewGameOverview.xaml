@@ -5406,129 +5406,79 @@
                                                         </Style>
                                                     </Grid.Style>
                                                     <Border x:Name="HeroDarknessProbe" Width="{DynamicResource GridDetailsHeroDarkness}" Visibility="Collapsed"/>
-                                                    <Border x:Name="HeroFadeProbe" Width="{DynamicResource GridDetailsHeroFadeWidth}" Visibility="Collapsed"/>
+                                                    <Border x:Name="HeroDarkWidthProbe" Width="{DynamicResource GridDetailsHeroDarkWidth}" Visibility="Collapsed"/>
+                                                    <Border x:Name="HeroDarkHeightProbe" Width="{DynamicResource GridDetailsHeroDarkHeight}" Visibility="Collapsed"/>
                                                     <Border x:Name="HeroButtonOpacityProbe" Width="{DynamicResource GridDetailsHeroButtonOpacity}" Visibility="Collapsed"/>
-                                                    <!-- Darkening: anchored bottom-left. Solid behind the logo and info text (not the buttons); both the fade to the right and the fade upward
-                                                         use the same long, eased curve that ends at zero, so there is no visible edge. -->
+                                                    <!-- Darkening: bottom-left, fixed size (a percentage of the banner, independent of the logo and text). Solid near the corner, then both
+                                                         fades use a long eased curve that ends at exactly zero, so there is no visible edge. -->
                                                     <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                                        <Grid.Width>
+                                                            <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="x*y/100">
+                                                                <Binding Path="ActualWidth" ElementName="GridHeroMedia"/>
+                                                                <Binding Path="Width" ElementName="HeroDarkWidthProbe"/>
+                                                            </MultiBinding>
+                                                        </Grid.Width>
+                                                        <Grid.Height>
+                                                            <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="x*y/100">
+                                                                <Binding Path="ActualHeight" ElementName="GridHeroMedia"/>
+                                                                <Binding Path="Width" ElementName="HeroDarkHeightProbe"/>
+                                                            </MultiBinding>
+                                                        </Grid.Height>
                                                         <Grid.Opacity>
                                                             <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{StaticResource MathConverter}" ConverterParameter="x/100"/>
                                                         </Grid.Opacity>
-                                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                                        <StackPanel Orientation="Horizontal" Grid.Row="0" Height="{Binding Path=Width, ElementName=HeroFadeProbe}">
-                                                            <StackPanel.OpacityMask>
+                                                        <Grid.OpacityMask>
                                                             <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
                                                                 <GradientStop Color="#FF000000" Offset="0.00"/>
                                                                 <GradientStop Color="#FF000000" Offset="0.05"/>
-                                                                <GradientStop Color="#FD000000" Offset="0.10"/>
-                                                                <GradientStop Color="#F8000000" Offset="0.15"/>
-                                                                <GradientStop Color="#F0000000" Offset="0.20"/>
-                                                                <GradientStop Color="#E5000000" Offset="0.25"/>
-                                                                <GradientStop Color="#D5000000" Offset="0.30"/>
-                                                                <GradientStop Color="#C3000000" Offset="0.35"/>
-                                                                <GradientStop Color="#AE000000" Offset="0.40"/>
-                                                                <GradientStop Color="#97000000" Offset="0.45"/>
-                                                                <GradientStop Color="#80000000" Offset="0.50"/>
-                                                                <GradientStop Color="#68000000" Offset="0.55"/>
-                                                                <GradientStop Color="#51000000" Offset="0.60"/>
-                                                                <GradientStop Color="#3C000000" Offset="0.65"/>
-                                                                <GradientStop Color="#2A000000" Offset="0.70"/>
-                                                                <GradientStop Color="#1A000000" Offset="0.75"/>
-                                                                <GradientStop Color="#0F000000" Offset="0.80"/>
-                                                                <GradientStop Color="#07000000" Offset="0.85"/>
-                                                                <GradientStop Color="#02000000" Offset="0.90"/>
-                                                                <GradientStop Color="#00000000" Offset="0.95"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.10"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.15"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.20"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.25"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.30"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.35"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.40"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.45"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.50"/>
+                                                                <GradientStop Color="#FF000000" Offset="0.55"/>
+                                                                <GradientStop Color="#FC000000" Offset="0.60"/>
+                                                                <GradientStop Color="#EC000000" Offset="0.65"/>
+                                                                <GradientStop Color="#C9000000" Offset="0.70"/>
+                                                                <GradientStop Color="#9A000000" Offset="0.75"/>
+                                                                <GradientStop Color="#65000000" Offset="0.80"/>
+                                                                <GradientStop Color="#36000000" Offset="0.85"/>
+                                                                <GradientStop Color="#13000000" Offset="0.90"/>
+                                                                <GradientStop Color="#03000000" Offset="0.95"/>
                                                                 <GradientStop Color="#00000000" Offset="1.00"/>
                                                             </LinearGradientBrush>
-                                                            </StackPanel.OpacityMask>
-                                                            <Rectangle Fill="{DynamicResource PopupBackgroundBrush}">
-                                                                <Rectangle.Width>
-                                                                    <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="Max(x,y)+60">
-                                                                        <Binding Path="ActualWidth" ElementName="GridHeroInfo"/>
-                                                                        <Binding Path="ActualWidth" ElementName="GridHeroLogoBox"/>
-                                                                    </MultiBinding>
-                                                                </Rectangle.Width>
-                                                                <Rectangle.OpacityMask>
-                                                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                                                        <GradientStop Color="#FF000000" Offset="0"/>
-                                                                        <GradientStop Color="#E6000000" Offset="1"/>
-                                                                    </LinearGradientBrush>
-                                                                </Rectangle.OpacityMask>
-                                                            </Rectangle>
-                                                            <Rectangle Fill="{DynamicResource PopupBackgroundBrush}" Width="{Binding Path=Width, ElementName=HeroFadeProbe}">
-                                                                <Rectangle.OpacityMask>
-                                                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                                                    <GradientStop Color="#E6000000" Offset="0.00"/>
-                                                                    <GradientStop Color="#E5000000" Offset="0.05"/>
-                                                                    <GradientStop Color="#E4000000" Offset="0.10"/>
-                                                                    <GradientStop Color="#DF000000" Offset="0.15"/>
-                                                                    <GradientStop Color="#D8000000" Offset="0.20"/>
-                                                                    <GradientStop Color="#CE000000" Offset="0.25"/>
-                                                                    <GradientStop Color="#C0000000" Offset="0.30"/>
-                                                                    <GradientStop Color="#B0000000" Offset="0.35"/>
-                                                                    <GradientStop Color="#9D000000" Offset="0.40"/>
-                                                                    <GradientStop Color="#88000000" Offset="0.45"/>
-                                                                    <GradientStop Color="#73000000" Offset="0.50"/>
-                                                                    <GradientStop Color="#5D000000" Offset="0.55"/>
-                                                                    <GradientStop Color="#49000000" Offset="0.60"/>
-                                                                    <GradientStop Color="#36000000" Offset="0.65"/>
-                                                                    <GradientStop Color="#25000000" Offset="0.70"/>
-                                                                    <GradientStop Color="#18000000" Offset="0.75"/>
-                                                                    <GradientStop Color="#0D000000" Offset="0.80"/>
-                                                                    <GradientStop Color="#06000000" Offset="0.85"/>
-                                                                    <GradientStop Color="#02000000" Offset="0.90"/>
-                                                                    <GradientStop Color="#00000000" Offset="0.95"/>
+                                                        </Grid.OpacityMask>
+                                                        <Rectangle Fill="{DynamicResource PopupBackgroundBrush}">
+                                                            <Rectangle.OpacityMask>
+                                                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                                                    <GradientStop Color="#FF000000" Offset="0.00"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.05"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.10"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.15"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.20"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.25"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.30"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.35"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.40"/>
+                                                                    <GradientStop Color="#FF000000" Offset="0.45"/>
+                                                                    <GradientStop Color="#FD000000" Offset="0.50"/>
+                                                                    <GradientStop Color="#F4000000" Offset="0.55"/>
+                                                                    <GradientStop Color="#DE000000" Offset="0.60"/>
+                                                                    <GradientStop Color="#BE000000" Offset="0.65"/>
+                                                                    <GradientStop Color="#95000000" Offset="0.70"/>
+                                                                    <GradientStop Color="#6A000000" Offset="0.75"/>
+                                                                    <GradientStop Color="#41000000" Offset="0.80"/>
+                                                                    <GradientStop Color="#21000000" Offset="0.85"/>
+                                                                    <GradientStop Color="#0B000000" Offset="0.90"/>
+                                                                    <GradientStop Color="#02000000" Offset="0.95"/>
                                                                     <GradientStop Color="#00000000" Offset="1.00"/>
-                                                                    </LinearGradientBrush>
-                                                                </Rectangle.OpacityMask>
-                                                            </Rectangle>
-                                                        </StackPanel>
-                                                        <StackPanel Orientation="Horizontal" Grid.Row="1">
-                                                            <StackPanel.Height>
-                                                                <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{StaticResource MathConverter}" ConverterParameter="x+70"/>
-                                                            </StackPanel.Height>
-                                                            <Rectangle Fill="{DynamicResource PopupBackgroundBrush}">
-                                                                <Rectangle.Width>
-                                                                    <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="Max(x,y)+60">
-                                                                        <Binding Path="ActualWidth" ElementName="GridHeroInfo"/>
-                                                                        <Binding Path="ActualWidth" ElementName="GridHeroLogoBox"/>
-                                                                    </MultiBinding>
-                                                                </Rectangle.Width>
-                                                                <Rectangle.OpacityMask>
-                                                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                                                        <GradientStop Color="#FF000000" Offset="0"/>
-                                                                        <GradientStop Color="#E6000000" Offset="1"/>
-                                                                    </LinearGradientBrush>
-                                                                </Rectangle.OpacityMask>
-                                                            </Rectangle>
-                                                            <Rectangle Fill="{DynamicResource PopupBackgroundBrush}" Width="{Binding Path=Width, ElementName=HeroFadeProbe}">
-                                                                <Rectangle.OpacityMask>
-                                                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                                                                    <GradientStop Color="#E6000000" Offset="0.00"/>
-                                                                    <GradientStop Color="#E5000000" Offset="0.05"/>
-                                                                    <GradientStop Color="#E4000000" Offset="0.10"/>
-                                                                    <GradientStop Color="#DF000000" Offset="0.15"/>
-                                                                    <GradientStop Color="#D8000000" Offset="0.20"/>
-                                                                    <GradientStop Color="#CE000000" Offset="0.25"/>
-                                                                    <GradientStop Color="#C0000000" Offset="0.30"/>
-                                                                    <GradientStop Color="#B0000000" Offset="0.35"/>
-                                                                    <GradientStop Color="#9D000000" Offset="0.40"/>
-                                                                    <GradientStop Color="#88000000" Offset="0.45"/>
-                                                                    <GradientStop Color="#73000000" Offset="0.50"/>
-                                                                    <GradientStop Color="#5D000000" Offset="0.55"/>
-                                                                    <GradientStop Color="#49000000" Offset="0.60"/>
-                                                                    <GradientStop Color="#36000000" Offset="0.65"/>
-                                                                    <GradientStop Color="#25000000" Offset="0.70"/>
-                                                                    <GradientStop Color="#18000000" Offset="0.75"/>
-                                                                    <GradientStop Color="#0D000000" Offset="0.80"/>
-                                                                    <GradientStop Color="#06000000" Offset="0.85"/>
-                                                                    <GradientStop Color="#02000000" Offset="0.90"/>
-                                                                    <GradientStop Color="#00000000" Offset="0.95"/>
-                                                                    <GradientStop Color="#00000000" Offset="1.00"/>
-                                                                    </LinearGradientBrush>
-                                                                </Rectangle.OpacityMask>
-                                                            </Rectangle>
-                                                        </StackPanel>
+                                                                </LinearGradientBrush>
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
                                                     </Grid>
 
                                                     <StackPanel x:Name="GridHeroHeader" Margin="44,0,44,38" HorizontalAlignment="Left" VerticalAlignment="Bottom" MaxWidth="900">
