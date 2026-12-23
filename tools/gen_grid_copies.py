@@ -130,6 +130,9 @@ def apply_hero(b, logo):
     devpub=devpub.replace('<Label Grid.Column="0" Content="{DynamicResource LOCDeveloperLabel}" VerticalAlignment="Center"/>','<Label Grid.Column="0" Content="{DynamicResource LOCDeveloperLabel}" Visibility="Collapsed"/>')
     devpub=devpub.replace('<Label Grid.Column="0" Content="{DynamicResource LOCPublisherLabel}" VerticalAlignment="Center"/>','<Label Grid.Column="0" Content="{DynamicResource LOCPublisherLabel}" Foreground="{DynamicResource TextBrushDarker}" Margin="0,0,8,0" Padding="0" VerticalAlignment="Center"/>')
     rel=rel.replace('<Label Grid.Column="0" Content="{DynamicResource LOCGameReleaseDateTitle}" VerticalAlignment="Center"/>','<Label Grid.Column="0" Content="{DynamicResource LOCGameReleaseDateTitle}" Visibility="Collapsed"/>')
+    rel=rel.replace('<Button Grid.Column="1" Name="PART_ButtonReleaseDate" HorizontalAlignment="Left" Margin="0"/>','<Button Grid.Column="1" Name="PART_ButtonReleaseDate" HorizontalAlignment="Left" Style="{StaticResource PropertyItemButton}"/>')
+    assert 'PropertyItemButton' in rel
+    devpub=devpub.replace('Foreground="{DynamicResource TextBrushDarker}" Margin="0,0,8,0" Padding="0" VerticalAlignment="Center"/>','Foreground="{DynamicResource TextBrushDarker}" Margin="0,4,12,0" Padding="0" VerticalAlignment="Top"/>')
     pre,pubs_split,post=None,None,None
     d_i=devpub.index('<Border x:Name="PART_ElemDevelopers"'); p_i=devpub.index('<!-- Publishers -->')
     dev_border=devpub[d_i:p_i].rstrip(); pub_border=devpub[devpub.index('<Border x:Name="PART_ElemPublishers"'):].rstrip()
@@ -176,6 +179,9 @@ def apply_hero(b, logo):
     b=b.replace('<Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">','<Grid x:Name="GridHeroMedia" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">',1)
 
     # --- logo for the header: left aligned, sits on the bottom of a fixed box above the info
+    g1=logo.index('<Grid HorizontalAlignment="{PluginSettings'); g2=logo.index('<Grid HorizontalAlignment="{PluginSettings',g1+10)
+    logo=logo[g2:]
+    logo=logo.replace('Tag="{DynamicResource GridDetailsDisableLogos}"','Tag="False"',1)
     logo=re.sub(r'HorizontalAlignment="\{PluginSettings Plugin=ExtraMetadataLoader, Path=LogoHorizontalAlignment, FallbackValue=Center\}" VerticalAlignment="\{PluginSettings Plugin=ExtraMetadataLoader, Path=LogoVerticalAlignment, FallbackValue=Center\}"','HorizontalAlignment="Left" VerticalAlignment="Bottom"',logo)
 
     I=INDENT
@@ -239,40 +245,56 @@ def apply_hero(b, logo):
 {I}        </Style>
 {I}    </Grid.Style>
 {I}    <Border x:Name="HeroDarknessProbe" Width="{{DynamicResource GridDetailsHeroDarkness}}" Visibility="Collapsed"/>
-{I}    <Rectangle IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom"
-{I}               Fill="{{DynamicResource PopupBackgroundBrush}}">
-{I}        <Rectangle.Width>
-{I}            <Binding Path="ActualWidth" ElementName="GridHeroMedia" Converter="{{StaticResource MathConverter}}" ConverterParameter="x*0.8"/>
-{I}        </Rectangle.Width>
-{I}        <Rectangle.Height>
-{I}            <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+190"/>
-{I}        </Rectangle.Height>
-{I}        <Rectangle.Opacity>
+{I}    <Border x:Name="HeroButtonOpacityProbe" Width="{{DynamicResource GridDetailsHeroButtonOpacity}}" Visibility="Collapsed"/>
+{I}    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+{I}        <Grid.Width>
+{I}            <Binding Path="ActualWidth" ElementName="GridHeroMedia" Converter="{{StaticResource MathConverter}}" ConverterParameter="x*0.85"/>
+{I}        </Grid.Width>
+{I}        <Grid.Height>
+{I}            <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+130"/>
+{I}        </Grid.Height>
+{I}        <Grid.Opacity>
 {I}            <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>
-{I}        </Rectangle.Opacity>
-{I}        <Rectangle.OpacityMask>
-{I}            <RadialGradientBrush Center="0,1" GradientOrigin="0,1" RadiusX="1" RadiusY="1">
+{I}        </Grid.Opacity>
+{I}        <Grid.OpacityMask>
+{I}            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
 {I}                <GradientStop Color="#FF000000" Offset="0"/>
-{I}                <GradientStop Color="#CC000000" Offset="0.35"/>
-{I}                <GradientStop Color="#66000000" Offset="0.7"/>
+{I}                <GradientStop Color="#F2000000" Offset="0.55"/>
+{I}                <GradientStop Color="#80000000" Offset="0.82"/>
 {I}                <GradientStop Color="#00000000" Offset="1"/>
-{I}            </RadialGradientBrush>
-{I}        </Rectangle.OpacityMask>
-{I}    </Rectangle>
+{I}            </LinearGradientBrush>
+{I}        </Grid.OpacityMask>
+{I}        <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}">
+{I}            <Rectangle.OpacityMask>
+{I}                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+{I}                    <GradientStop Color="#FF000000" Offset="0"/>
+{I}                    <GradientStop Color="#F2000000" Offset="0.35"/>
+{I}                    <GradientStop Color="#80000000" Offset="0.7"/>
+{I}                    <GradientStop Color="#00000000" Offset="1"/>
+{I}                </LinearGradientBrush>
+{I}            </Rectangle.OpacityMask>
+{I}        </Rectangle>
+{I}    </Grid>
 {I}    <StackPanel x:Name="GridHeroHeader" Margin="44,0,44,38" HorizontalAlignment="Left" VerticalAlignment="Bottom" MaxWidth="900">
-{I}        <Grid Width="520" Height="190" Margin="0,0,0,14" HorizontalAlignment="Left">
+{I}        <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,18"
+{I}                 MaxWidth="{{DynamicResource GridDetailsHeroLogoWidth}}" MaxHeight="{{DynamicResource GridDetailsHeroLogoHeight}}">
 {I}            {logo.strip()}
-{I}        </Grid>
-{I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,2" TextElement.FontSize="21" TextElement.FontWeight="Medium">
+{I}        </Viewbox>
+{I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,4" HorizontalAlignment="Left" TextElement.FontWeight="Medium">
+{I}            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.3" ScaleY="1.3"/></StackPanel.LayoutTransform>
 {I}            {dev_border}
-{I}            <TextBlock Text="·" Margin="10,0,10,0" Foreground="{{DynamicResource TextBrushDarker}}" VerticalAlignment="Center" Visibility="{{Binding ElementName=PART_ElemReleaseDate, Path=Visibility}}"/>
+{I}            <TextBlock Text="·" Margin="9,4,9,0" Foreground="{{DynamicResource TextBrushDarker}}" VerticalAlignment="Center" Visibility="{{Binding ElementName=PART_ElemReleaseDate, Path=Visibility}}"/>
 {I}            {rel_border}
 {I}        </StackPanel>
-{I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,16" TextElement.FontSize="17">
+{I}        <StackPanel Orientation="Horizontal" Margin="0,0,0,16" HorizontalAlignment="Left">
+{I}            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.12" ScaleY="1.12"/></StackPanel.LayoutTransform>
 {I}            {pub_border}
 {I}        </StackPanel>
 {I}        {genre_chips}
 {I}        <StackPanel Orientation="Horizontal">
+{I}            <StackPanel.Opacity>
+{I}                <Binding Path="Width" ElementName="HeroButtonOpacityProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>
+{I}            </StackPanel.Opacity>
 {I}            <Grid Width="260" VerticalAlignment="Center">
 {I}                {play_grid}
 {I}            </Grid>

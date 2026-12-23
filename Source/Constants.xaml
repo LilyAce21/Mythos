@@ -60,8 +60,11 @@
     <sys:Boolean x:Key="GridDetailsLogoOnBackground">True</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsHeroHeader">False</sys:Boolean>
     <sys:Boolean x:Key="GridDetailsHeroGenres">True</sys:Boolean>
-    <sys:Double x:Key="GridDetailsHeroDarkness">70</sys:Double>
+    <sys:Double x:Key="GridDetailsHeroDarkness">85</sys:Double>
     <sys:Double x:Key="GridDetailsHeroBannerHeight">42.5</sys:Double>
+    <sys:Double x:Key="GridDetailsHeroLogoWidth">480</sys:Double>
+    <sys:Double x:Key="GridDetailsHeroLogoHeight">170</sys:Double>
+    <sys:Double x:Key="GridDetailsHeroButtonOpacity">100</sys:Double>
     <sys:Double x:Key="GridDetailsMaxWidth">900</sys:Double>
     <sys:Boolean x:Key="GridDetailsTrailerClickToPlay">True</sys:Boolean>
     <sys:Double x:Key="GridViewListMaxWidth">3000</sys:Double>

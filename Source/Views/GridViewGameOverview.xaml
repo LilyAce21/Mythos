@@ -5406,60 +5406,40 @@
                                                         </Style>
                                                     </Grid.Style>
                                                     <Border x:Name="HeroDarknessProbe" Width="{DynamicResource GridDetailsHeroDarkness}" Visibility="Collapsed"/>
-                                                    <Rectangle IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom"
-                                                               Fill="{DynamicResource PopupBackgroundBrush}">
-                                                        <Rectangle.Width>
-                                                            <Binding Path="ActualWidth" ElementName="GridHeroMedia" Converter="{StaticResource MathConverter}" ConverterParameter="x*0.8"/>
-                                                        </Rectangle.Width>
-                                                        <Rectangle.Height>
-                                                            <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{StaticResource MathConverter}" ConverterParameter="x+190"/>
-                                                        </Rectangle.Height>
-                                                        <Rectangle.Opacity>
+                                                    <Border x:Name="HeroButtonOpacityProbe" Width="{DynamicResource GridDetailsHeroButtonOpacity}" Visibility="Collapsed"/>
+                                                    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                                        <Grid.Width>
+                                                            <Binding Path="ActualWidth" ElementName="GridHeroMedia" Converter="{StaticResource MathConverter}" ConverterParameter="x*0.85"/>
+                                                        </Grid.Width>
+                                                        <Grid.Height>
+                                                            <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{StaticResource MathConverter}" ConverterParameter="x+130"/>
+                                                        </Grid.Height>
+                                                        <Grid.Opacity>
                                                             <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{StaticResource MathConverter}" ConverterParameter="x/100"/>
-                                                        </Rectangle.Opacity>
-                                                        <Rectangle.OpacityMask>
-                                                            <RadialGradientBrush Center="0,1" GradientOrigin="0,1" RadiusX="1" RadiusY="1">
+                                                        </Grid.Opacity>
+                                                        <Grid.OpacityMask>
+                                                            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
                                                                 <GradientStop Color="#FF000000" Offset="0"/>
-                                                                <GradientStop Color="#CC000000" Offset="0.35"/>
-                                                                <GradientStop Color="#66000000" Offset="0.7"/>
+                                                                <GradientStop Color="#F2000000" Offset="0.55"/>
+                                                                <GradientStop Color="#80000000" Offset="0.82"/>
                                                                 <GradientStop Color="#00000000" Offset="1"/>
-                                                            </RadialGradientBrush>
-                                                        </Rectangle.OpacityMask>
-                                                    </Rectangle>
+                                                            </LinearGradientBrush>
+                                                        </Grid.OpacityMask>
+                                                        <Rectangle Fill="{DynamicResource PopupBackgroundBrush}">
+                                                            <Rectangle.OpacityMask>
+                                                                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                                                    <GradientStop Color="#FF000000" Offset="0"/>
+                                                                    <GradientStop Color="#F2000000" Offset="0.35"/>
+                                                                    <GradientStop Color="#80000000" Offset="0.7"/>
+                                                                    <GradientStop Color="#00000000" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Rectangle.OpacityMask>
+                                                        </Rectangle>
+                                                    </Grid>
                                                     <StackPanel x:Name="GridHeroHeader" Margin="44,0,44,38" HorizontalAlignment="Left" VerticalAlignment="Bottom" MaxWidth="900">
-                                                        <Grid Width="520" Height="190" Margin="0,0,0,14" HorizontalAlignment="Left">
-                                                            <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Tag="{DynamicResource GridDetailsDisableLogos}">
-                                            <Grid.Style>
-                                                <Style TargetType="Grid">
-                                                    <Setter Property="Visibility" Value="Collapsed"/>
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
-                                                            <Setter Property="Visibility" Value="Visible"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </Grid.Style>
-                                            <Border Name="Mask" Background="Black" CornerRadius="{DynamicResource GridCornerRadius}" />
-                                            <Border>
-                                                <Image Name="PART_ImageCover" MaxHeight="{Settings GameDetailsCoverHeight}" MaxWidth="300"
-                                                       StretchDirection="Both" Stretch="Uniform"
-                                                       RenderOptions.BitmapScalingMode="Fant"/>
-                                            </Border>
-                                            <Grid>
-                                                <Border BorderBrush="{DynamicResource ContentBorderBrushOverlay}"
-                                                        BorderThickness="1"
-                                                        CornerRadius="{DynamicResource GridCornerRadius}"
-                                                        HorizontalAlignment="Stretch"
-                                                        VerticalAlignment="Stretch"
-                                                        Margin="0"
-                                                        IsHitTestVisible="False"/>
-                                            </Grid>
-                                            <Grid.OpacityMask>
-                                                <VisualBrush Visual="{Binding ElementName=Mask}" />
-                                            </Grid.OpacityMask>
-                                        </Grid>
-
-                                        <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Tag="{DynamicResource GridDetailsDisableLogos}">
+                                                        <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,18"
+                                                                 MaxWidth="{DynamicResource GridDetailsHeroLogoWidth}" MaxHeight="{DynamicResource GridDetailsHeroLogoHeight}">
+                                                            <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Tag="False">
                                             <Grid.Style>
                                                 <Style TargetType="Grid">
                                                     <Setter Property="Visibility" Value="Visible"/>
@@ -5510,8 +5490,9 @@
                                                 <ContentControl x:Name="ExtraMetadataLoader_LogoLoaderControl"/>
                                             </Border>
                                         </Grid>
-                                                        </Grid>
-                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,2" TextElement.FontSize="21" TextElement.FontWeight="Medium">
+                                                        </Viewbox>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4" HorizontalAlignment="Left" TextElement.FontWeight="Medium">
+                                                            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.3" ScaleY="1.3"/></StackPanel.LayoutTransform>
                                                             <Border x:Name="PART_ElemDevelopers" Padding="0" BorderThickness="0" >
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
@@ -5522,7 +5503,7 @@
                                                             <ItemsControl Grid.Column="1" Name="PART_ItemsDevelopers" HorizontalAlignment="Left" Margin="0"/>
                                                         </Grid>
                                                     </Border>
-                                                            <TextBlock Text="·" Margin="10,0,10,0" Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center" Visibility="{Binding ElementName=PART_ElemReleaseDate, Path=Visibility}"/>
+                                                            <TextBlock Text="·" Margin="9,4,9,0" Foreground="{DynamicResource TextBrushDarker}" VerticalAlignment="Center" Visibility="{Binding ElementName=PART_ElemReleaseDate, Path=Visibility}"/>
                                                             <Border x:Name="PART_ElemReleaseDate" Padding="0" BorderThickness="0" >
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
@@ -5530,18 +5511,19 @@
                                                                 <ColumnDefinition Width="*" />
                                                             </Grid.ColumnDefinitions>
                                                             <Label Grid.Column="0" Content="{DynamicResource LOCGameReleaseDateTitle}" Visibility="Collapsed"/>
-                                                            <Button Grid.Column="1" Name="PART_ButtonReleaseDate" HorizontalAlignment="Left" Margin="0"/>
+                                                            <Button Grid.Column="1" Name="PART_ButtonReleaseDate" HorizontalAlignment="Left" Style="{StaticResource PropertyItemButton}"/>
                                                         </Grid>
                                                     </Border>
                                                         </StackPanel>
-                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16" TextElement.FontSize="17">
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16" HorizontalAlignment="Left">
+                                                            <StackPanel.LayoutTransform><ScaleTransform ScaleX="1.12" ScaleY="1.12"/></StackPanel.LayoutTransform>
                                                             <Border x:Name="PART_ElemPublishers" Padding="0" BorderThickness="0" >
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="Left"/>
                                                                 <ColumnDefinition Width="*" />
                                                             </Grid.ColumnDefinitions>
-                                                            <Label Grid.Column="0" Content="{DynamicResource LOCPublisherLabel}" Foreground="{DynamicResource TextBrushDarker}" Margin="0,0,8,0" Padding="0" VerticalAlignment="Center"/>
+                                                            <Label Grid.Column="0" Content="{DynamicResource LOCPublisherLabel}" Foreground="{DynamicResource TextBrushDarker}" Margin="0,4,12,0" Padding="0" VerticalAlignment="Top"/>
                                                             <ItemsControl Grid.Column="1" Name="PART_ItemsPublishers" HorizontalAlignment="Left" Margin="0"/>
                                                         </Grid>
                                                     </Border>
@@ -5594,6 +5576,9 @@
                                                         </ItemsControl>
                                                     </Grid>
                                                         <StackPanel Orientation="Horizontal">
+                                                            <StackPanel.Opacity>
+                                                                <Binding Path="Width" ElementName="HeroButtonOpacityProbe" Converter="{StaticResource MathConverter}" ConverterParameter="x/100"/>
+                                                            </StackPanel.Opacity>
                                                             <Grid Width="260" VerticalAlignment="Center">
                                                                 <Grid>
                                                     <Button Name="PART_ButtonPlayAction" Style="{DynamicResource DetailPlayButton}" />
