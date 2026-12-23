@@ -57,6 +57,7 @@ Constants:
     - GridDetailsHeroHeader: 'Hero Header: Logo, Info, Genres and Buttons on Background Image (Needs Wide Layout; Requires Restart)'
     - GridDetailsHeroGenres: 'Hero Header: Show Genre Chips'
     - GridDetailsHeroDarkness(0,100): 'Hero Header: Darkening Strength'
+    - GridDetailsHeroFadeWidth(100,700): 'Hero Header: Darkening Fade Distance Past the Text'
     - GridDetailsHeroBannerHeight(30,56): 'Hero Header: Banner Height (56 = 16:9, 43 = 21:9, 30 = Ultra Wide)'
     - GridDetailsHeroLogoWidth(250,800): 'Hero Header: Logo Max Width (Every Logo Is Scaled to Fit)'
     - GridDetailsHeroLogoHeight(80,300): 'Hero Header: Logo Max Height'

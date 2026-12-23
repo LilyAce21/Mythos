@@ -245,36 +245,42 @@ def apply_hero(b, logo):
 {I}        </Style>
 {I}    </Grid.Style>
 {I}    <Border x:Name="HeroDarknessProbe" Width="{{DynamicResource GridDetailsHeroDarkness}}" Visibility="Collapsed"/>
+{I}    <Border x:Name="HeroFadeProbe" Width="{{DynamicResource GridDetailsHeroFadeWidth}}" Visibility="Collapsed"/>
 {I}    <Border x:Name="HeroButtonOpacityProbe" Width="{{DynamicResource GridDetailsHeroButtonOpacity}}" Visibility="Collapsed"/>
-{I}    <Grid IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-{I}        <Grid.Width>
-{I}            <Binding Path="ActualWidth" ElementName="GridHeroMedia" Converter="{{StaticResource MathConverter}}" ConverterParameter="x*0.85"/>
-{I}        </Grid.Width>
-{I}        <Grid.Height>
-{I}            <Binding Path="ActualHeight" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+130"/>
-{I}        </Grid.Height>
-{I}        <Grid.Opacity>
+{I}    <!-- Darkening: full height down the left side. Solid behind the text, then a long eased fade (no visible cut-off edge). -->
+{I}    <StackPanel Orientation="Horizontal" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+{I}        <StackPanel.Opacity>
 {I}            <Binding Path="Width" ElementName="HeroDarknessProbe" Converter="{{StaticResource MathConverter}}" ConverterParameter="x/100"/>
-{I}        </Grid.Opacity>
-{I}        <Grid.OpacityMask>
-{I}            <LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0">
-{I}                <GradientStop Color="#FF000000" Offset="0"/>
-{I}                <GradientStop Color="#F2000000" Offset="0.55"/>
-{I}                <GradientStop Color="#80000000" Offset="0.82"/>
-{I}                <GradientStop Color="#00000000" Offset="1"/>
-{I}            </LinearGradientBrush>
-{I}        </Grid.OpacityMask>
+{I}        </StackPanel.Opacity>
 {I}        <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}">
+{I}            <Rectangle.Width>
+{I}                <Binding Path="ActualWidth" ElementName="GridHeroHeader" Converter="{{StaticResource MathConverter}}" ConverterParameter="x+90"/>
+{I}            </Rectangle.Width>
 {I}            <Rectangle.OpacityMask>
 {I}                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
 {I}                    <GradientStop Color="#FF000000" Offset="0"/>
-{I}                    <GradientStop Color="#F2000000" Offset="0.35"/>
-{I}                    <GradientStop Color="#80000000" Offset="0.7"/>
-{I}                    <GradientStop Color="#00000000" Offset="1"/>
+{I}                    <GradientStop Color="#E6000000" Offset="1"/>
 {I}                </LinearGradientBrush>
 {I}            </Rectangle.OpacityMask>
 {I}        </Rectangle>
-{I}    </Grid>
+{I}        <Rectangle Fill="{{DynamicResource PopupBackgroundBrush}}" Width="{{Binding Path=Width, ElementName=HeroFadeProbe}}">
+{I}            <Rectangle.OpacityMask>
+{I}                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+{I}                <GradientStop Color="#E6000000" Offset="0.0"/>
+{I}                <GradientStop Color="#DE000000" Offset="0.1"/>
+{I}                <GradientStop Color="#CC000000" Offset="0.2"/>
+{I}                <GradientStop Color="#B2000000" Offset="0.3"/>
+{I}                <GradientStop Color="#91000000" Offset="0.4"/>
+{I}                <GradientStop Color="#73000000" Offset="0.5"/>
+{I}                <GradientStop Color="#54000000" Offset="0.6"/>
+{I}                <GradientStop Color="#38000000" Offset="0.7"/>
+{I}                <GradientStop Color="#1F000000" Offset="0.8"/>
+{I}                <GradientStop Color="#0D000000" Offset="0.9"/>
+{I}                <GradientStop Color="#00000000" Offset="1.0"/>
+{I}                </LinearGradientBrush>
+{I}            </Rectangle.OpacityMask>
+{I}        </Rectangle>
+{I}    </StackPanel>
 {I}    <StackPanel x:Name="GridHeroHeader" Margin="44,0,44,38" HorizontalAlignment="Left" VerticalAlignment="Bottom" MaxWidth="900">
 {I}        <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,18"
 {I}                 MaxWidth="{{DynamicResource GridDetailsHeroLogoWidth}}" MaxHeight="{{DynamicResource GridDetailsHeroLogoHeight}}">
